@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Dịch vụ Shoe Care - Vệ sinh, bảo dưỡng, dán keo, thay đế, giày Tây và may giày.">
+<title>Dịch vụ Shoe Care | Shoe Care Academy</title>
+<style>
+:root{--bg:#faf9f6;--cream:#efede6;--paper:#fbfaf7;--ink:#20211e;--muted:#77766f;--line:#dfddd5;--olive:#929b72}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,sans-serif;line-height:1.65}a{color:inherit;text-decoration:none}
+.top{background:#20211e;color:#eee;text-align:center;padding:8px;font-size:9px;letter-spacing:2px;text-transform:uppercase}
+header{height:76px;padding:0 7%;display:flex;justify-content:space-between;align-items:center;background:var(--bg);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.logo{font-weight:900;font-size:20px;letter-spacing:1px;line-height:1}.logo small{display:block;font-size:8px;font-weight:500;letter-spacing:3px;margin-top:5px}
+nav{display:flex;gap:24px;align-items:center}nav a{font-size:9px;letter-spacing:1px;text-transform:uppercase;font-weight:bold}.navbtn{background:var(--ink);color:#fff;padding:12px 16px}
+.head-band{background:var(--cream);border-bottom:1px solid var(--line);padding:54px 7%}
+.head-in{max-width:1120px;margin:0 auto;display:flex;justify-content:space-between;align-items:end;gap:28px;flex-wrap:wrap}
+.kicker{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#89906e;font-weight:bold}
+h1{font:normal clamp(38px,5vw,60px)/1.05 Georgia,serif;letter-spacing:-1.5px;margin:10px 0 0}h1 em{color:#89916c}
+.head-desc{max-width:420px;font-size:12px;color:var(--muted);line-height:1.85;margin:0}
+section{padding:64px 7%}
+.wrap{max-width:1120px;margin:0 auto}
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.product{background:var(--paper);border:1px solid var(--line);display:flex;flex-direction:column}
+.product-img{height:220px;position:relative;overflow:hidden;background:#e5e2da}
+.product-img img{width:100%;height:100%;object-fit:cover;filter:saturate(.65);transition:.35s}
+.product:hover img{transform:scale(1.04)}
+.tag{position:absolute;top:13px;left:13px;background:#faf9f6;padding:7px 10px;font-size:8px;letter-spacing:1.3px;font-weight:bold}
+.product-body{padding:20px;display:flex;flex-direction:column;flex:1}
+.product-type{font-size:8px;letter-spacing:1.8px;text-transform:uppercase;color:#89906e;font-weight:bold}
+.product h2{font:normal 23px/1.2 Georgia,serif;margin:9px 0}
+.product p{font-size:11px;color:var(--muted);line-height:1.8;margin:0 0 15px}
+.meta{display:flex;gap:14px;font-size:9px;color:#777;margin-bottom:15px}
+.buyrow{border-top:1px solid var(--line);padding-top:15px;margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.price{font:normal 22px Georgia,serif}
+.buy{background:var(--ink);color:#fff;padding:10px 12px;font-size:8px;letter-spacing:1px;font-weight:bold;text-transform:uppercase}
+.buy:hover{background:var(--olive)}
+.booking{background:#f0eee8;border-top:1px solid var(--line)}
+.booking-grid{display:grid;grid-template-columns:1fr 1fr;gap:46px;align-items:center}
+.booking h2{font:normal clamp(32px,4vw,46px)/1.08 Georgia,serif;margin:10px 0 14px}
+.booking p{font-size:12px;color:var(--muted);max-width:430px}
+.form{background:var(--cream);padding:25px;border:1px solid var(--line)}
+.form label{display:block;font-size:9px;letter-spacing:1px;text-transform:uppercase;margin:12px 0 5px}
+.form input,.form select,.form textarea{width:100%;padding:12px;border:1px solid #d5d2c9;background:#fff;font:12px Arial}
+.form button{width:100%;padding:14px;background:var(--ink);color:#fff;border:0;margin-top:15px;font-size:9px;letter-spacing:1px;font-weight:bold;cursor:pointer}
+footer{background:#20211e;color:#fff;padding:32px 8%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px}footer small{font-size:8px;letter-spacing:1.5px;color:#c4c3bc}
+@media(max-width:900px){.products{grid-template-columns:repeat(2,1fr)}.booking-grid{grid-template-columns:1fr}}
+@media(max-width:600px){.products{grid-template-columns:1fr}nav a:not(.navbtn){display:none}}
+</style>
+</head>
+<body>
+<div class="top">Shoe Care Academy · Dịch vụ vệ sinh, bảo dưỡng &amp; phục hồi giày</div>
+<header>
+  <a class="logo" href="index.html">SHOE CARE<small>CLEAN · PROTECT · RENEW</small></a>
+  <nav>
+    <a href="index.html#about">Giới thiệu</a>
+    <a href="dich-vu.html">Dịch vụ</a>
+    <a href="khoa-hoc.html" target="_blank" rel="noopener noreferrer">Khóa học ↗</a>
+    <a class="navbtn" href="#book">Đặt dịch vụ ↗</a>
+  </nav>
+</header>
+
+<div class="head-band">
+  <div class="head-in">
+    <div>
+      <div class="kicker">Dịch vụ chuyên nghiệp</div>
+      <h1>Dịch vụ <em>"SHOE CARE"</em></h1>
+    </div>
+    <p class="head-desc">Vệ sinh, bảo dưỡng, dán keo, thay đế và phục hồi giày theo từng chất liệu — giúp giữ phom dáng và kéo dài tuổi thọ đôi giày của bạn.</p>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="products">
+      <article class="product">
+        <div class="product-img">
+          <img src="https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=900&q=85" alt="Vệ sinh giày cơ bản">
+          <span class="tag">POPULAR</span>
+        </div>
+        <div class="product-body">
+          <div class="product-type">Dịch vụ · Vệ sinh</div>
+          <h2>Vệ sinh giày cơ bản</h2>
+          <p>Làm sạch bụi bẩn bề mặt, dây giày và phần đế ngoài bằng dung dịch an toàn, giúp đôi giày sáng rõ và gọn gàng hơn sau mỗi lần đi.</p>
+          <div class="meta"><span>◷ 1–2 ngày</span><span>▣ Phù hợp đi hằng ngày</span></div>
+          <div class="buyrow">
+            <span class="price">79.000đ</span>
+            <a class="buy" href="#book" data-service="Vệ sinh giày cơ bản (79.000đ)">Đặt dịch vụ ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="product">
+        <div class="product-img">
+          <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85" alt="Vệ sinh giày chuyên sâu">
+          <span class="tag">BEST CHOICE</span>
+        </div>
+        <div class="product-body">
+          <div class="product-type">Dịch vụ · Chuyên sâu</div>
+          <h2>Vệ sinh giày chuyên sâu</h2>
+          <p>Xử lý kỹ vết bẩn lâu ngày, mảng bám ở midsole, vệ sinh lót trong, khử mùi và chăm sóc từng vùng chất liệu để giày sạch đều.</p>
+          <div class="meta"><span>◷ 2–3 ngày</span><span>▣ Khử mùi + chi tiết</span></div>
+          <div class="buyrow">
+            <span class="price">149.000đ</span>
+            <a class="buy" href="#book" data-service="Vệ sinh giày chuyên sâu (149.000đ)">Đặt dịch vụ ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="product">
+        <div class="product-img">
+          <img src="https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=900&q=85" alt="Dán keo giày">
+          <span class="tag">REPAIR</span>
+        </div>
+        <div class="product-body">
+          <div class="product-type">Dịch vụ · Phục hồi</div>
+          <h2>Dán keo</h2>
+          <p>Gia cố lại phần đế hở, bong mép hoặc tách lớp bằng keo chuyên dụng, ép form chắc chắn để giữ độ bám và an toàn khi di chuyển.</p>
+          <div class="meta"><span>◷ 2–4 ngày</span><span>▣ Tùy mức độ hở keo</span></div>
+          <div class="buyrow">
+            <span class="price">Từ 120.000đ</span>
+            <a class="buy" href="#book" data-service="Dán keo (Từ 120.000đ)">Đặt dịch vụ ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="product">
+        <div class="product-img">
+          <img src="https://images.unsplash.com/photo-1520256862855-398228c41684?auto=format&fit=crop&w=900&q=85" alt="Thay đế giày">
+          <span class="tag">SOLE SWAP</span>
+        </div>
+        <div class="product-body">
+          <div class="product-type">Dịch vụ · Phục hồi</div>
+          <h2>Thay đế giày</h2>
+          <p>Thay thế phần đế mòn nặng, nứt vỡ hoặc xuống cấp để kéo dài tuổi thọ giày, cân chỉnh lại độ êm và dáng đứng tổng thể.</p>
+          <div class="meta"><span>◷ 3–5 ngày</span><span>▣ Báo giá theo phom đế</span></div>
+          <div class="buyrow">
+            <span class="price">Từ 350.000đ</span>
+            <a class="buy" href="#book" data-service="Thay đế giày (Từ 350.000đ)">Đặt dịch vụ ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="product">
+        <div class="product-img">
+          <img src="https://images.unsplash.com/photo-1495555961986-6d4c1ecb7be3?auto=format&fit=crop&w=900&q=85" alt="Vệ sinh và bảo dưỡng giày Tây">
+          <span class="tag">LEATHER CARE</span>
+        </div>
+        <div class="product-body">
+          <div class="product-type">Dịch vụ · Da cao cấp</div>
+          <h2>Vệ sinh và bảo dưỡng giày Tây</h2>
+          <p>Làm sạch dịu nhẹ bề mặt da, bổ sung dưỡng chất chống khô nứt, đánh bóng và giữ độ sang trọng cho giày công sở, sự kiện.</p>
+          <div class="meta"><span>◷ 2–3 ngày</span><span>▣ Dưỡng da + đánh bóng</span></div>
+          <div class="buyrow">
+            <span class="price">180.000đ</span>
+            <a class="buy" href="#book" data-service="Vệ sinh và bảo dưỡng giày Tây (180.000đ)">Đặt dịch vụ ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="product">
+        <div class="product-img">
+          <img src="https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=900&q=85" alt="May giày">
+          <span class="tag">STITCHING</span>
+        </div>
+        <div class="product-body">
+          <div class="product-type">Dịch vụ · Gia cố</div>
+          <h2>May giày</h2>
+          <p>Khâu gia cố đường chỉ viền đế hoặc các điểm chịu lực cao, giúp tăng độ bền cơ học đặc biệt hiệu quả cho giày đi nhiều hoặc sau dán keo.</p>
+          <div class="meta"><span>◷ 2–4 ngày</span><span>▣ Chỉ bền chắc</span></div>
+          <div class="buyrow">
+            <span class="price">150.000đ</span>
+            <a class="buy" href="#book" data-service="May giày (150.000đ)">Đặt dịch vụ ↗</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="booking" id="book">
+  <div class="wrap booking-grid">
+    <div>
+      <div class="kicker">Đặt lịch nhanh</div>
+      <h2>Gửi yêu cầu dịch vụ Shoe Care.</h2>
+      <p>Chọn gói dịch vụ bạn cần, để lại thông tin liên hệ và tình trạng đôi giày để được tư vấn thời gian nhận/trả.</p>
+    </div>
+    <form class="form" id="serviceForm">
+      <div class="kicker">Service booking</div>
+      <label>Họ và tên</label><input required name="name" placeholder="Nhập họ tên của bạn">
+      <label>Số điện thoại / Email</label><input required name="contact" placeholder="Thông tin liên hệ">
+      <label>Dịch vụ quan tâm</label>
+      <select id="serviceSelect" name="service">
+        <option value="">Chọn dịch vụ</option>
+        <option>Vệ sinh giày cơ bản (79.000đ)</option>
+        <option>Vệ sinh giày chuyên sâu (149.000đ)</option>
+        <option>Dán keo (Từ 120.000đ)</option>
+        <option>Thay đế giày (Từ 350.000đ)</option>
+        <option>Vệ sinh và bảo dưỡng giày Tây (180.000đ)</option>
+        <option>May giày (150.000đ)</option>
+      </select>
+      <label>Tình trạng giày / Ghi chú</label>
+      <textarea name="message" rows="3" placeholder="Loại giày, chất liệu hoặc vết bẩn cần xử lý..."></textarea>
+      <button type="submit">GỬI YÊU CẦU DỊCH VỤ ↗</button>
+      <p id="serviceMsg" style="font-size:10px;color:#777"></p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div><b>SHOE CARE</b><br><small>CLEAN · PROTECT · RENEW</small></div>
+  <small>© 2026 SHOE CARE ACADEMY · CHĂM SÓC TỪ TRẢI NGHIỆM ĐẾN KIẾN THỨC</small>
+</footer>
+<script>
+document.querySelectorAll('[data-service]').forEach(a=>a.addEventListener('click',()=>{document.getElementById('serviceSelect').value=a.dataset.service}));
+document.getElementById('serviceForm').addEventListener('submit',function(e){e.preventDefault();const d=new FormData(this);const msg=`Yêu cầu dịch vụ Shoe Care\nHọ tên: ${d.get('name')}\nLiên hệ: ${d.get('contact')}\nDịch vụ: ${d.get('service')}\nGhi chú: ${d.get('message')}`;document.getElementById('serviceMsg').textContent='Đã chuẩn bị nội dung đặt dịch vụ.';window.location.href='mailto:shoecare@example.com?subject='+encodeURIComponent('Đặt dịch vụ Shoe Care')+'&body='+encodeURIComponent(msg);});
+</script>
+</body>
+</html>

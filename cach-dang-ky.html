@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cách Đăng Ký · Shoe Care</title>
+  <style>
+    :root{
+      --bg:#f6f4ef;
+      --surface:#fbfaf7;
+      --ink:#1e1f1c;
+      --muted:#62635d;
+      --line:#dcd8ce;
+      --accent:#22231f;
+      --moss:#eef0e7;
+      --moss-ink:#4f5a3e;
+      --crimson:#7a2323;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{
+      background:var(--bg);
+      color:var(--ink);
+      font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+      line-height:1.68;
+    }
+    a{color:inherit;text-decoration:none}
+
+    .topbar{
+      background:var(--accent);color:#f4f2ec;
+      text-align:center;padding:9px 16px;
+      font-size:11px;letter-spacing:2.2px;text-transform:uppercase;
+    }
+    header{
+      position:sticky;top:0;z-index:20;
+      background:rgba(251,250,247,.95);
+      border-bottom:1px solid var(--line);
+    }
+    .nav-wrap{
+      max-width:1120px;margin:0 auto;padding:0 24px;height:70px;
+      display:flex;align-items:center;justify-content:space-between;gap:20px;
+    }
+    .brand strong{display:block;font-size:18px;letter-spacing:1.8px}
+    .brand span{font-size:9px;letter-spacing:2.6px;color:var(--muted);text-transform:uppercase}
+    nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+    nav a{font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted)}
+    nav a:hover{color:var(--ink)}
+    .nav-cta{background:var(--ink);color:#fff!important;padding:10px 16px;font-weight:600}
+
+    main{max-width:1120px;margin:0 auto;padding:64px 24px 80px}
+    .kicker{font-size:11px;letter-spacing:2.4px;text-transform:uppercase;color:var(--muted)}
+    h1{
+      font-family:Georgia,serif;font-weight:400;
+      font-size:clamp(36px,5vw,56px);line-height:1.08;margin:10px 0 16px;
+    }
+    .lead{color:var(--muted);font-size:15.5px;max-width:680px;margin-bottom:40px}
+
+    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+    .step{
+      background:var(--surface);border:1px solid var(--line);
+      padding:28px;display:flex;flex-direction:column;gap:12px;
+    }
+    .step-num{
+      font-family:Georgia,serif;font-size:32px;color:var(--moss-ink);
+      border-bottom:1px solid var(--line);padding-bottom:10px;
+    }
+    .step h2{font-family:Georgia,serif;font-weight:400;font-size:23px}
+    .step p{font-size:14.5px;color:var(--muted)}
+
+    .panel{
+      margin-top:36px;background:var(--surface);border:1px solid var(--line);
+      padding:32px;display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center;
+    }
+    .panel h3{font-family:Georgia,serif;font-weight:400;font-size:24px;margin-bottom:8px}
+    .panel p{font-size:14.5px;color:var(--muted)}
+    .actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-end}
+    .btn{
+      padding:13px 18px;border:1px solid var(--ink);
+      font-size:11px;letter-spacing:1.4px;text-transform:uppercase;font-weight:600;
+    }
+    .btn.primary{background:var(--ink);color:#fff}
+
+    footer{
+      background:var(--accent);color:#cfcdc5;
+      padding:26px 24px;text-align:center;font-size:12px;letter-spacing:1.2px;
+    }
+    @media(max-width:900px){
+      .steps,.panel{grid-template-columns:1fr}
+      .actions{justify-content:flex-start}
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">Shoe Care · Clean · Protect · Renew</div>
+  <header>
+    <div class="nav-wrap">
+      <a class="brand" href="index.html">
+        <strong>SHOE CARE</strong>
+        <span>Clean · Protect · Renew</span>
+      </a>
+      <nav>
+        <a href="index.html#about">Giới thiệu</a>
+        <a href="dich-vu.html" target="_blank" rel="noopener noreferrer">Dịch vụ ↗</a>
+        <a href="khoa-hoc.html" target="_blank" rel="noopener noreferrer">Khóa học ↗</a>
+        <a href="gia-tri-khoa-hoc.html" target="_blank" rel="noopener noreferrer">Giá trị khóa học ↗</a>
+        <a class="nav-cta" href="index.html#contact">Tư vấn ngay ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="kicker">04 / How to enroll</div>
+    <h1>Đăng ký khóa học<br />chỉ với 3 bước</h1>
+    <p class="lead">
+      Quy trình đăng ký đơn giản để bạn chọn đúng lộ trình Foundation hoặc Pro Mastery, nhận tư vấn chi tiết và bắt đầu thực hành cùng Shoe Care.
+    </p>
+
+    <div class="steps">
+      <article class="step">
+        <div class="step-num">01</div>
+        <h2>Chọn sản phẩm</h2>
+        <p>Xem nội dung, hình thức học và giá của từng khóa học hoặc bộ tips.</p>
+      </article>
+      <article class="step">
+        <div class="step-num">02</div>
+        <h2>Gửi yêu cầu đăng ký</h2>
+        <p>Điền thông tin liên hệ và tên khóa học bạn muốn tham gia.</p>
+      </article>
+      <article class="step">
+        <div class="step-num">03</div>
+        <h2>Nhận tư vấn &amp; hướng dẫn</h2>
+        <p>Shoe Care liên hệ xác nhận thông tin, phương thức thanh toán và cách nhận tài liệu học.</p>
+      </article>
+    </div>
+
+    <section class="panel">
+      <div>
+        <h3>Cần đối chiếu lộ trình trước khi chốt?</h3>
+        <p>Xem bảng so sánh thời lượng, chuẩn đầu ra và dự án cuối khóa của Foundation và Pro Mastery.</p>
+      </div>
+      <div class="actions">
+        <a class="btn" href="gia-tri-khoa-hoc.html" target="_blank" rel="noopener noreferrer">Giá trị khóa học ↗</a>
+        <a class="btn primary" href="index.html#contact">Liên hệ tư vấn</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>Shoe Care · Chăm sóc, sửa chữa &amp; phục hồi giày</footer>
+</body>
+</html>

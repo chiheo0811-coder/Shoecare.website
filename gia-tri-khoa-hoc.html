@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Giá Trị Khóa Học · Shoe Care</title>
+  <style>
+    :root{
+      --bg:#f6f4ef;
+      --surface:#fbfaf7;
+      --ink:#1e1f1c;
+      --muted:#62635d;
+      --line:#dcd8ce;
+      --accent:#22231f;
+      --moss:#eef0e7;
+      --moss-ink:#4f5a3e;
+      --crimson:#7a2323;
+      --gold:#8c6d3f;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{
+      background:var(--bg);
+      color:var(--ink);
+      font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+      line-height:1.68;
+      -webkit-font-smoothing:antialiased;
+    }
+    a{color:inherit;text-decoration:none}
+
+    /* Top bar & Header */
+    .topbar{
+      background:var(--accent);
+      color:#f4f2ec;
+      text-align:center;
+      padding:9px 16px;
+      font-size:11px;
+      letter-spacing:2.2px;
+      text-transform:uppercase;
+    }
+    header{
+      position:sticky;top:0;z-index:20;
+      background:rgba(251,250,247,.94);
+      backdrop-filter:blur(8px);
+      border-bottom:1px solid var(--line);
+    }
+    .nav-wrap{
+      max-width:1160px;margin:0 auto;
+      padding:0 24px;height:70px;
+      display:flex;align-items:center;justify-content:space-between;gap:20px;
+    }
+    .brand{display:flex;flex-direction:column;gap:2px}
+    .brand strong{font-size:18px;letter-spacing:1.8px;font-weight:800}
+    .brand span{font-size:9px;letter-spacing:2.6px;color:var(--muted);text-transform:uppercase}
+    nav{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+    nav a{font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted)}
+    nav a:hover{color:var(--ink)}
+    .nav-cta{
+      background:var(--ink);color:#fff!important;
+      padding:10px 16px;font-weight:600;
+    }
+
+    /* Hero */
+    .hero{
+      max-width:1160px;margin:0 auto;
+      padding:64px 24px 52px;
+      display:grid;grid-template-columns:1.25fr .75fr;gap:36px;align-items:end;
+      border-bottom:1px solid var(--line);
+    }
+    .eyebrow{
+      font-size:11px;letter-spacing:2.6px;text-transform:uppercase;
+      color:var(--muted);margin-bottom:14px;
+    }
+    h1{
+      font-family:Georgia,"Times New Roman",serif;
+      font-weight:400;
+      font-size:clamp(38px,5.2vw,62px);
+      line-height:1.05;
+      letter-spacing:-1.2px;
+      margin-bottom:18px;
+    }
+    h1 em{font-style:italic;color:var(--crimson)}
+    .hero p{color:var(--muted);font-size:15px;max-width:640px}
+    .hero-pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+    .pill{
+      border:1px solid var(--line);background:var(--surface);
+      padding:8px 14px;font-size:12px;letter-spacing:.4px;
+    }
+    .hero-card{
+      background:var(--surface);border:1px solid var(--line);padding:26px;
+    }
+    .hero-card .kicker{font-size:10px;letter-spacing:2.2px;text-transform:uppercase;color:var(--muted)}
+    .hero-card h2{font-family:Georgia,serif;font-weight:400;font-size:24px;margin:8px 0 12px}
+    .hero-card ul{list-style:none;display:grid;gap:10px;font-size:14px}
+    .hero-card li{padding-left:18px;position:relative}
+    .hero-card li::before{content:"—";position:absolute;left:0;color:var(--muted)}
+
+    /* Main layout */
+    main{max-width:1160px;margin:0 auto;padding:0 24px 80px}
+    section{padding:64px 0;border-bottom:1px solid var(--line)}
+    section:last-child{border-bottom:none}
+    .sec-head{max-width:740px;margin-bottom:32px}
+    .sec-num{font-size:11px;letter-spacing:2.4px;text-transform:uppercase;color:var(--muted)}
+    h2.sec-title{
+      font-family:Georgia,serif;font-weight:400;
+      font-size:clamp(28px,3.6vw,42px);line-height:1.12;margin:8px 0 12px;
+    }
+    .sec-desc{color:var(--muted);font-size:15px}
+
+    /* 3 pillars */
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .card{
+      background:var(--surface);border:1px solid var(--line);padding:26px;
+      display:flex;flex-direction:column;gap:12px;
+    }
+    .tag{
+      align-self:flex-start;
+      background:var(--moss);color:var(--moss-ink);
+      font-size:10px;letter-spacing:1.8px;text-transform:uppercase;
+      padding:5px 10px;font-weight:600;
+    }
+    .card h3{font-family:Georgia,serif;font-weight:400;font-size:22px}
+    .card p{font-size:14px;color:var(--muted)}
+
+    /* Course blocks */
+    .course-banner{
+      background:var(--accent);color:#f7f5f0;
+      padding:30px 32px;
+      display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;
+      margin-bottom:24px;
+    }
+    .course-banner h3{font-family:Georgia,serif;font-weight:400;font-size:28px}
+    .course-banner p{color:#d3d1ca;font-size:14px;max-width:620px;margin-top:6px}
+    .badge-time{
+      border:1px solid rgba(255,255,255,.3);
+      padding:10px 16px;font-size:12px;letter-spacing:1.4px;text-transform:uppercase;
+      white-space:nowrap;
+    }
+    .sub-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .sub-grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+    .box{
+      background:var(--surface);border:1px solid var(--line);padding:24px;
+      display:flex;flex-direction:column;gap:12px;
+    }
+    .box-idx{font-size:11px;letter-spacing:2px;color:var(--gold);font-weight:700}
+    .box h4{font-family:Georgia,serif;font-weight:400;font-size:20px}
+    .box p,.box li{font-size:14px;color:var(--muted)}
+    .box ul{padding-left:18px;display:grid;gap:6px}
+    .outcome{
+      margin-top:auto;
+      padding-top:12px;
+      border-top:1px dashed var(--line);
+      font-size:13.5px!important;
+      color:var(--ink)!important;
+    }
+    .outcome strong{color:var(--crimson);font-weight:600}
+
+    /* Chips */
+    .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+    .chip{
+      font-size:12px;padding:4px 9px;
+      background:var(--bg);border:1px solid var(--line);color:var(--ink);
+    }
+
+    /* Comparison table */
+    .table-wrap{
+      overflow-x:auto;
+      background:var(--surface);
+      border:1px solid var(--line);
+    }
+    table{width:100%;border-collapse:collapse;min-width:680px}
+    th,td{padding:15px 18px;text-align:left;border-bottom:1px solid var(--line);font-size:14px;vertical-align:top}
+    th{
+      background:var(--moss);color:var(--moss-ink);
+      font-size:11px;letter-spacing:1.8px;text-transform:uppercase;
+    }
+    td:first-child{font-weight:600;color:var(--ink);width:18%}
+    tr:last-child td{border-bottom:none}
+    .note-box{
+      margin-top:20px;padding:20px 24px;
+      background:var(--surface);border-left:3px solid var(--ink);
+      font-size:14.5px;color:var(--muted);
+    }
+
+    /* Customer values */
+    .grid-6{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .val-item{background:var(--surface);border:1px solid var(--line);padding:20px}
+    .val-item h4{font-family:Georgia,serif;font-weight:400;font-size:19px;margin-bottom:8px}
+    .val-item p{font-size:14px;color:var(--muted)}
+
+    /* Evaluation */
+    .eval-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+    .eval-card{background:var(--surface);border:1px solid var(--line);padding:28px}
+    .score{
+      display:inline-block;margin:10px 0 14px;
+      padding:6px 12px;background:var(--ink);color:#fff;
+      font-size:12px;letter-spacing:1.4px;text-transform:uppercase;
+    }
+    .eval-card p{font-size:14.5px;color:var(--muted)}
+
+    /* Conclusion */
+    .conclusion{
+      background:var(--surface);border:1px solid var(--line);
+      padding:36px;display:grid;gap:14px;
+    }
+    .conclusion p{font-size:15px;color:var(--muted)}
+    .conclusion .highlight{
+      font-family:Georgia,serif;font-size:21px;color:var(--ink);line-height:1.45;
+    }
+
+    footer{
+      background:var(--accent);color:#cfcdc5;
+      padding:28px 24px;text-align:center;font-size:12px;letter-spacing:1.2px;
+    }
+
+    @media(max-width:960px){
+      .hero,.grid-3,.sub-grid,.sub-grid-2,.grid-6,.eval-grid{grid-template-columns:1fr}
+      .hero{padding-top:44px}
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">Shoe Care · Clean · Protect · Renew</div>
+
+  <header>
+    <div class="nav-wrap">
+      <a class="brand" href="#overview">
+        <strong>SHOE CARE</strong>
+        <span>Training &amp; Restoration</span>
+      </a>
+      <nav>
+        <a href="#overview">Tổng quan</a>
+        <a href="#foundation">Foundation</a>
+        <a href="#pro-mastery">Pro Mastery</a>
+        <a href="#comparison">So sánh</a>
+        <a href="#customer-value">Lợi ích</a>
+        <a href="#evaluation">Đánh giá</a>
+        <a class="nav-cta" href="index.html#contact">Đăng ký tư vấn</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" id="overview">
+    <div>
+      <div class="eyebrow">Tổng quan về giá trị khóa học</div>
+      <h1>Đào tạo chăm sóc &amp; phục hồi giày <em>chuyên nghiệp.</em></h1>
+      <p>
+        <strong>Shoe Care</strong> là chương trình đào tạo chuyên nghiệp về chăm sóc, sửa chữa và phục hồi giày,
+        xây dựng từ cơ bản đến nâng cao — kết hợp kiến thức chuyên môn, kỹ năng thực hành và khả năng phát triển kinh doanh dịch vụ.
+      </p>
+      <div class="hero-pills">
+        <span class="pill">2 lộ trình: Foundation &amp; Pro Mastery</span>
+        <span class="pill">Thực hành trên giày thực tế</span>
+        <span class="pill">Định hướng làm nghề &amp; mở tiệm</span>
+      </div>
+    </div>
+
+    <aside class="hero-card">
+      <div class="kicker">Điểm nổi bật</div>
+      <h2>Không chỉ là vệ sinh giày</h2>
+      <ul>
+        <li>Hiểu cấu tạo, chất liệu và đặc tính từng dòng giày.</li>
+        <li>Nhận biết chính xác hư hỏng và chọn giải pháp xử lý phù hợp.</li>
+        <li>Từ người chưa có kinh nghiệm đến làm dịch vụ chuyên nghiệp.</li>
+      </ul>
+    </aside>
+  </section>
+
+  <main>
+    <!-- 1. Ba nhóm giá trị cốt lõi -->
+    <section>
+      <div class="sec-head">
+        <div class="sec-num">01 · Nền tảng chương trình</div>
+        <h2 class="sec-title">Ba nhóm giá trị cốt lõi</h2>
+        <p class="sec-desc">
+          Điểm nổi bật của Shoe Care nằm ở việc giúp học viên làm chủ cả kỹ thuật xử lý lẫn tư duy vận hành dịch vụ.
+        </p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <span class="tag">Kiến thức</span>
+          <h3>Giá trị kiến thức</h3>
+          <p>Trang bị kiến thức về cấu tạo giày, chất liệu, dụng cụ, hóa chất và quy trình chăm sóc giày.</p>
+        </article>
+        <article class="card">
+          <span class="tag">Kỹ năng</span>
+          <h3>Giá trị kỹ năng</h3>
+          <p>Giúp học viên thực hành các kỹ thuật vệ sinh, bảo dưỡng, sửa chữa và phục hồi giày.</p>
+        </article>
+        <article class="card">
+          <span class="tag">Nghề nghiệp</span>
+          <h3>Giá trị nghề nghiệp</h3>
+          <p>Hỗ trợ học viên xây dựng mô hình kinh doanh dịch vụ, phát triển thương hiệu và tiếp cận khách hàng thông qua Marketing.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 2. Shoe Care Foundation -->
+    <section id="foundation">
+      <div class="sec-head">
+        <div class="sec-num">02 · Khóa nền tảng</div>
+        <h2 class="sec-title">Phân tích giá trị khóa học Shoe Care Foundation</h2>
+        <p class="sec-desc">
+          Dành cho người mới bắt đầu tìm hiểu ngành chăm sóc và sửa chữa giày, tạo tiền đề vững chắc để phát triển lên kỹ thuật chuyên sâu.
+        </p>
+      </div>
+
+      <div class="course-banner">
+        <div>
+          <h3>Shoe Care Foundation</h3>
+          <p>Tập trung xây dựng kiến thức chuyên môn và kỹ năng thực hành cơ bản trên sản phẩm thực tế.</p>
+        </div>
+        <div class="badge-time">5 tuần · 100 giờ</div>
+      </div>
+
+      <div class="sub-grid">
+        <article class="box">
+          <div class="box-idx">2.1 · KIẾN THỨC CHUYÊN MÔN</div>
+          <h4>Nhận diện &amp; cấu tạo giày</h4>
+          <p>Tìm hiểu lịch sử ngành giày, phân loại dòng giày và cấu tạo (Upper, Outsole, Midsole, Insole, phương pháp liên kết thân – đế).</p>
+          <div class="chips">
+            <span class="chip">Sneaker</span><span class="chip">Running</span><span class="chip">Basketball</span>
+            <span class="chip">Giày da</span><span class="chip">Boots</span><span class="chip">Loafers</span>
+          </div>
+          <div class="chips">
+            <span class="chip">Da thật</span><span class="chip">Da tổng hợp</span><span class="chip">Suede</span>
+            <span class="chip">Nubuck</span><span class="chip">Canvas</span><span class="chip">Mesh</span><span class="chip">Knit</span>
+          </div>
+          <p class="outcome"><strong>Giá trị mang lại:</strong> Nhận diện đúng loại giày và chất liệu, chọn đúng phương pháp vệ sinh/sửa chữa, hạn chế hư hỏng.</p>
+        </article>
+
+        <article class="box">
+          <div class="box-idx">2.2 · KỸ NĂNG THỰC HÀNH</div>
+          <h4>Thao tác cơ bản chuẩn xác</h4>
+          <p>Sử dụng bàn chải, khăn, dung dịch vệ sinh, xi đánh giày và keo dán trên sản phẩm thực tế thay vì chỉ học lý thuyết.</p>
+          <ul>
+            <li>Vệ sinh Sneaker, chăm sóc giày da, đánh xi giày Tây</li>
+            <li>Xử lý bong keo đơn giản</li>
+            <li>Thay miếng gót, miếng chống trượt &amp; khâu gia cố cơ bản</li>
+          </ul>
+          <p class="outcome"><strong>Giá trị mang lại:</strong> Tự thực hiện chăm sóc/sửa chữa cơ bản, tích lũy kinh nghiệm và tăng độ khéo léo.</p>
+        </article>
+
+        <article class="box">
+          <div class="box-idx">2.3 · ỨNG DỤNG THỰC TẾ</div>
+          <h4>Quy trình bàn giao tuần cuối</h4>
+          <p>Tiếp nhận một đôi giày thực tế, tự đánh giá tình trạng, chọn phương án, sửa chữa và kiểm tra chất lượng trước khi bàn giao.</p>
+          <p class="outcome"><strong>Giá trị mang lại:</strong> Làm quen trọn vẹn quy trình dịch vụ; có nền tảng tự chăm sóc, làm dịch vụ cơ bản hoặc học tiếp chuyên sâu.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. Shoe Care Pro Mastery -->
+    <section id="pro-mastery">
+      <div class="sec-head">
+        <div class="sec-num">03 · Khóa nâng cao</div>
+        <h2 class="sec-title">Phân tích giá trị khóa học Shoe Care Pro Mastery</h2>
+        <p class="sec-desc">
+          Dành cho học viên đã có nền tảng hoặc muốn phát triển chuyên sâu về phục hồi phức tạp, chẩn đoán hư hỏng và kinh doanh dịch vụ.
+        </p>
+      </div>
+
+      <div class="course-banner">
+        <div>
+          <h3>Shoe Care Pro Mastery</h3>
+          <p>Nâng tầm tay nghề phục hồi, tư duy định giá – xử lý rủi ro và xây dựng thương hiệu cá nhân/tiệm giày.</p>
+        </div>
+        <div class="badge-time">12 tuần · 240 giờ</div>
+      </div>
+
+      <div class="sub-grid-2">
+        <article class="box">
+          <div class="box-idx">3.1 · KỸ THUẬT CHUYÊN SÂU</div>
+          <h4>Phục hồi &amp; tái tạo cấu trúc</h4>
+          <p>Phân tích cấu trúc, nhận biết bong đế, nứt đế, mòn đế, lão hóa keo và hư hỏng chất liệu.</p>
+          <ul>
+            <li>Tháo &amp; thay đế toàn phần hoặc từng phần, sửa đường khâu, gia cố thân giày</li>
+            <li>Nhuộm màu &amp; sơn phục hồi bằng Acrylic, Airbrush</li>
+            <li>Xử lý ố vàng, phục hồi Suede/Nubuck, xử lý vết xước &amp; khôi phục form</li>
+          </ul>
+          <p class="outcome"><strong>Giá trị mang lại:</strong> Xử lý ca khó, nâng cao tay nghề và tạo giá trị chuyên môn cao hơn.</p>
+        </article>
+
+        <article class="box">
+          <div class="box-idx">3.2 · TƯ DUY ĐÁNH GIÁ &amp; GIẢI QUYẾT VẤN ĐỀ</div>
+          <h4>Chẩn đoán trước khi nhận giày</h4>
+          <p>Đánh giá mức độ hư hỏng, khả năng phục hồi, phương án kỹ thuật và chi phí. Ví dụ: giày bong đế cần kiểm tra nguyên nhân, chất liệu, kết cấu và chọn keo phù hợp thay vì dùng keo thường.</p>
+          <p class="outcome"><strong>Giá trị mang lại:</strong> Tư duy làm việc chuyên nghiệp, giảm rủi ro và nâng chất lượng dịch vụ.</p>
+        </article>
+
+        <article class="box">
+          <div class="box-idx">3.3 · VẬN HÀNH &amp; KINH DOANH DỊCH VỤ</div>
+          <h4>Tay nghề đi kèm Marketing</h4>
+          <p>Xây dựng danh mục dịch vụ, bảng giá, tính chi phí vật liệu – nhân công, tư vấn – báo giá và kiểm soát chất lượng.</p>
+          <ul>
+            <li>Chụp ảnh, quay &amp; dựng video bằng CapCut</li>
+            <li>Xây dựng nội dung trên Facebook, TikTok, Instagram</li>
+            <li>Tiếp cận quảng cáo cơ bản để quảng bá dịch vụ</li>
+          </ul>
+          <p class="outcome"><strong>Giá trị mang lại:</strong> Giới thiệu dịch vụ hiệu quả, xây dựng thương hiệu cá nhân và phát triển kinh doanh riêng.</p>
+        </article>
+
+        <article class="box">
+          <div class="box-idx">3.4 · DỰ ÁN CUỐI KHÓA</div>
+          <h4>Hoàn thiện chuỗi dịch vụ ở tuần 12</h4>
+          <p>Thực hiện một dự án chăm sóc &amp; phục hồi hoàn chỉnh: tiếp nhận, chẩn đoán, sửa chữa, hoàn thiện, quay chụp, làm nội dung Marketing và lập kế hoạch vận hành.</p>
+          <p class="outcome"><strong>Giá trị mang lại:</strong> Tổng hợp toàn bộ năng lực, kiểm chứng khả năng làm nghề và sẵn sàng mở dịch vụ.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. So sánh hai khóa học -->
+    <section id="comparison">
+      <div class="sec-head">
+        <div class="sec-num">04 · Đối chiếu lộ trình</div>
+        <h2 class="sec-title">So sánh giá trị của hai khóa học</h2>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Tiêu chí</th>
+              <th>Foundation</th>
+              <th>Pro Mastery</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Định hướng</td><td>Kiến thức và kỹ năng nền tảng</td><td>Chuyên sâu và kinh doanh</td></tr>
+            <tr><td>Đối tượng</td><td>Người mới bắt đầu</td><td>Người muốn nâng cao tay nghề</td></tr>
+            <tr><td>Kỹ thuật</td><td>Vệ sinh, dưỡng và sửa chữa cơ bản</td><td>Thay đế, nhuộm, sơn và phục hồi nâng cao</td></tr>
+            <tr><td>Thực hành</td><td>Các thao tác chăm sóc, sửa chữa cơ bản</td><td>Xử lý nhiều tình trạng hư hỏng phức tạp</td></tr>
+            <tr><td>Kinh doanh</td><td>Làm quen quy trình bàn giao</td><td>Vận hành, Marketing và quảng cáo</td></tr>
+            <tr><td>Thời gian</td><td>5 tuần – 100 giờ</td><td>12 tuần – 240 giờ</td></tr>
+            <tr><td>Đầu ra</td><td>Nền tảng chăm sóc và sửa chữa giày</td><td>Kỹ thuật nâng cao và phát triển dịch vụ</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note-box">
+        <strong>Phân tích điểm khác biệt:</strong> Foundation giúp xây dựng kiến thức và kỹ năng nghề nghiệp cơ bản; Pro Mastery phát triển sâu hơn về kỹ thuật phục hồi, tư duy xử lý vấn đề và kinh doanh dịch vụ. Hai khóa học bổ trợ cho nhau tạo thành lộ trình hoàn chỉnh từ người mới bắt đầu đến phát triển dịch vụ chuyên nghiệp.
+      </div>
+    </section>
+
+    <!-- 5. Giá trị cho khách hàng -->
+    <section id="customer-value">
+      <div class="sec-head">
+        <div class="sec-num">05 · Góc nhìn người học</div>
+        <h2 class="sec-title">Giá trị mà khóa học mang lại cho khách hàng</h2>
+        <p class="sec-desc">
+          Shoe Care không chỉ bán một khóa học mà trao giải pháp kỹ năng nghề nghiệp có tính ứng dụng cao.
+        </p>
+      </div>
+      <div class="grid-6">
+        <div class="val-item"><h4>Kiến thức</h4><p>Hiểu cấu tạo, chất liệu và cách chăm sóc phù hợp cho từng đôi giày.</p></div>
+        <div class="val-item"><h4>Kỹ năng</h4><p>Chủ động vệ sinh, bảo dưỡng, sửa chữa và phục hồi giày.</p></div>
+        <div class="val-item"><h4>Tiết kiệm</h4><p>Tự xử lý các vấn đề cơ bản, giảm chi phí thuê dịch vụ ngoài khi phù hợp.</p></div>
+        <div class="val-item"><h4>Nghề nghiệp</h4><p>Sở hữu kỹ năng chuyên môn, mở rộng cơ hội việc làm trong ngành.</p></div>
+        <div class="val-item"><h4>Kinh doanh</h4><p>Biết lập bảng giá, quản lý dịch vụ, quảng bá thương hiệu và tìm khách.</p></div>
+        <div class="val-item"><h4>Phát triển bản thân</h4><p>Rèn sự tỉ mỉ, kiên nhẫn, khả năng quan sát và tư duy giải quyết vấn đề.</p></div>
+      </div>
+    </section>
+
+    <!-- 6. Đánh giá đầu ra -->
+    <section id="evaluation">
+      <div class="sec-head">
+        <div class="sec-num">06 · Chuẩn đầu ra</div>
+        <h2 class="sec-title">Đánh giá giá trị đầu ra của khóa học</h2>
+        <p class="sec-desc">
+          Đánh giá dựa trên cả kiến thức, thực hành và khả năng ứng dụng — không chỉ ghi nhớ lý thuyết.
+        </p>
+      </div>
+      <div class="eval-grid">
+        <div class="eval-card">
+          <h3>6.1. Foundation</h3>
+          <div class="score">≥ 80% buổi · Điểm ≥ 70/100</div>
+          <p>Hoàn thành bài thực hành bắt buộc và đạt chuẩn đầu ra để chăm sóc, bảo dưỡng và sửa chữa giày cơ bản.</p>
+        </div>
+        <div class="eval-card">
+          <h3>6.2. Pro Mastery</h3>
+          <div class="score">≥ 85% buổi · Dự án tốt nghiệp · Điểm ≥ 75/100</div>
+          <p>Đáp ứng an toàn, kiểm soát chất lượng và hoàn thiện dự án tốt nghiệp; đủ năng lực phục hồi chuyên sâu, xây quy trình dịch vụ, Marketing và kinh doanh.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Kết luận chung -->
+    <section>
+      <div class="sec-head">
+        <div class="sec-num">07 · Tổng kết</div>
+        <h2 class="sec-title">Kết luận chung</h2>
+      </div>
+      <div class="conclusion">
+        <p class="highlight">
+          “Không chỉ dạy cách chăm sóc và phục hồi một đôi giày, Shoe Care giúp biến kiến thức và kỹ năng thành cơ hội nghề nghiệp và khả năng phát triển kinh doanh.”
+        </p>
+        <p>
+          Shoe Care mang lại giá trị đào tạo toàn diện nhờ kết hợp kiến thức chuyên môn, kỹ năng thực hành và tư duy kinh doanh theo lộ trình rõ ràng.
+        </p>
+        <p>
+          Foundation đặt nền móng nghề nghiệp, còn Pro Mastery nâng cao tay nghề cùng vận hành, Marketing và kinh doanh dịch vụ.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>Shoe Care · Chương trình đào tạo chăm sóc, sửa chữa &amp; phục hồi giày</footer>
+</body>
+</html>
